@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+  <div class="background-orbs"><div class="orb orb-1"></div><div class="orb orb-2" style="background:var(--success);"></div></div>
+
+  <nav class="sidebar glass-panel">
+    <h2>Admin Portal</h2>
+    <ul id="sidebarMenu">
+      <li class="active" data-target="view-overview">Overview</li>
+      <li data-target="view-users">User Management</li>
+    </ul>
+    <div style="margin-top:auto;">
+      <button id="logoutBtn" class="btn btn-danger btn-block">Sign Out</button>
+    </div>
+  </nav>
+
+  <main class="dashboard-content">
+    <header class="dashboard-header glass-panel">
+      <h1>System Control</h1>
+      <button class="btn btn-primary" id="openAddUserBtn">+ Add New Web User</button>
+    </header>
+
+    <!-- Overview View -->
+    <section id="view-overview" class="view-section active">
+      <div class="stats-grid">
+        <div class="stat-card glass-panel"><h3>Total Active Users</h3><p class="stat-number">2,408</p></div>
+        <div class="stat-card glass-panel"><h3>System Load</h3><p class="stat-number">14%</p></div>
+        <div class="stat-card glass-panel"><h3>Open Issues</h3><p class="stat-number" style="color: var(--danger);">12</p></div>
+      </div>
+      <div class="glass-panel panel">
+        <h3>Server Activity Logs</h3>
+        <table class="data-table">
+          <thead><tr><th>Timestamp</th><th>Event</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>2 mins ago</td><td>Database Backup</td><td><span class="badge badge-active">Success</span></td></tr>
+            <tr><td>10 mins ago</td><td>New Account Creation</td><td><span class="badge badge-active">Success</span></td></tr>
+            <tr><td>1 hour ago</td><td>API Rate Limit Exceeded</td><td><span class="badge badge-inactive">Warning</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- User Management View -->
+    <section id="view-users" class="view-section">
+      <div class="glass-panel panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px;">
+          <h3 style="border: none; margin: 0; padding: 0;">Manage Users</h3>
+          <input type="text" id="userSearch" placeholder="Search users by name..." style="padding: 8px 12px; border-radius: 6px; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); color: white; width: 250px;">
+        </div>
+        
+        <table class="data-table" id="usersTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Email</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody">
+            <!-- Dynamic Data -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add User Modal -->
+  <div class="modal-overlay" id="userModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Add New User</h2>
+        <button class="close-btn" id="closeModalBtn">&times;</button>
+      </div>
+      <form id="addUserForm">
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" id="newUserName" required placeholder="Jane Doe">
+        </div>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="newUserEmail" required placeholder="jane@example.com">
+        </div>
+        <div class="input-group">
+          <label>Role</label>
+          <select id="newUserRole">
+            <option value="Student">Student</option>
+            <option value="Admin">Admin</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-success btn-block">Create Account</button>
+      </form>
+    </div>
+  </div>
+  
+  <script src="main.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
